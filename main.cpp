@@ -4,8 +4,23 @@
 #include <iostream>
 
 int main() {
-  int width = 800;
-  int height = 600;
+  FILE* in = stdin;
+  // FILE *in;
+  // in  = fopen("/Users/zhiangqi/CLionProjects/ImgViewerC/img.ppm","r");
+  const auto ps = static_cast<char*>(calloc(1000, sizeof(char)));
+  // READ FIRST LINE
+  fgets(ps, 1000, in);
+  // READ SECOND LINE
+  fgets(ps, 1000, in);
+  free(ps);
+  // READ THIRD LINE
+  const auto dimensions = static_cast<char*>(calloc(1000, sizeof(char)));
+  fgets(dimensions, 1000, in);
+
+  int width = {};
+  int height = {};
+  sscanf(dimensions, "%d %d\n", &width, &height);
+  printf(dimensions, "%d %d\n", width, height);
   // 初始化 SDL 视频子系统
   if (SDL_Init(SDL_INIT_VIDEO) < 0) {
     std::cerr << "SDL 初始化失败: " << SDL_GetError() << std::endl;
