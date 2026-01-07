@@ -1,5 +1,8 @@
 repos:
-  - repo: https://github.com/pre-commit/mirrors-clang-format
-    rev: v14.0.6
+  - repo: local
     hooks:
       - id: clang-format
+        name: clang-format
+        entry: clang-format -i
+        language: system
+        types: [c, c++, objective-c]
